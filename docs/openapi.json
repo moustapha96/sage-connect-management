@@ -1,0 +1,4303 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Sage Bridge / Sage-C API",
+    "description": "API HTTP du pont Sage 100c. **Lectures et écritures via les Objets Métiers (OM)** lorsque la session est connectée. SqlRead est optionnel (désactivé par défaut) et n'est jamais utilisé s'il n'est pas connecté.\n\n- Écritures : toujours OM (`Mode=Om`).\n- Lectures duales (clients, articles, stock…) : OM d'abord (`SqlRead:PreferOm=true`).\n- Authentification : en-tête `X-Bridge-Key` si `Security:ApiKey` est renseigné.\n- Catalogue runtime : `GET /api/routes`.",
+    "version": "v2"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Accueil API",
+        "description": "Accueil API\n\n**Catégorie :** `systeme` · **Prérequis :** `aucun prérequis`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/ping": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Ping léger",
+        "description": "Ping léger\n\n**Catégorie :** `systeme` · **Prérequis :** `aucun prérequis`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "État Sage + SQL + écritures",
+        "description": "État Sage + SQL + écritures\n\n**Catégorie :** `systeme` · **Prérequis :** `aucun prérequis`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/om/diagnostics": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Diagnostic COM (bitness, ProgID détectés/recommandés)",
+        "description": "Diagnostic COM (bitness, ProgID détectés/recommandés)\n\n**Catégorie :** `systeme` · **Prérequis :** `aucun prérequis`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/om/reconnect": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/routes": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Liste des routes et disponibilité",
+        "description": "Liste des routes et disponibilité\n\n**Catégorie :** `systeme` · **Prérequis :** `aucun prérequis`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/writes": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Catalogue des écritures OM",
+        "description": "Catalogue des écritures OM\n\n**Catégorie :** `systeme` · **Prérequis :** `aucun prérequis`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/requests": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Journal des requêtes HTTP (corps + status)",
+        "description": "Journal des requêtes HTTP (corps + status)\n\n**Catégorie :** `systeme` · **Prérequis :** `aucun prérequis`",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "method",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minStatus",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "maxStatus",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Vider le journal des requêtes",
+        "description": "Vider le journal des requêtes\n\n**Catégorie :** `systeme` · **Prérequis :** `aucun prérequis`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/sql/info": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Infos détaillées de la base SQL (optionnel, si SqlRead connecté)",
+        "description": "Infos détaillées de la base SQL (optionnel, si SqlRead connecté)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/clients": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Liste clients (Objets Métiers prioritaire)",
+        "description": "Liste clients (Objets Métiers prioritaire)\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ville",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "actif",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Créer un client",
+        "description": "Créer un client\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateClientRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/clients/{numero}": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Fiche client par numéro (OM ; enrichissement SQL seulement si connecté)",
+        "description": "Fiche client par numéro (OM ; enrichissement SQL seulement si connecté)\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Modifier un client",
+        "description": "Modifier un client\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateClientRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Supprimer un client",
+        "description": "Supprimer un client\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/clients/{numero}/contacts": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Contacts du client (F_CONTACTT)",
+        "description": "Contacts du client (F_CONTACTT)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Créer un contact client — toujours 501",
+        "description": "Créer un contact client — toujours 501\n\n**Catégorie :** `ecriture` · **Prérequis :** `unsupported`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/clients/{numero}/encours": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Encours/limite/blocage (CT_Sv*)",
+        "description": "Encours/limite/blocage (CT_Sv*)\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/clients/{numero}/solde": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Solde du client",
+        "description": "Solde du client\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/clients/{numero}/documents": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Pièces de vente du client (F_DOCENTETE)",
+        "description": "Pièces de vente du client (F_DOCENTETE)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "docType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/clients/{numero}/ecritures": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Écritures comptables du client",
+        "description": "Écritures comptables du client\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/clients/{numero}/historique": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Historique consolidé (encours OM + docs/écritures SQL si dispo)",
+        "description": "Historique consolidé (encours OM + docs/écritures SQL si dispo)\n\n**Catégorie :** `lecture` · **Prérequis :** `aucun prérequis`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/clients/{numero}/activate": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Sortir le client du sommeil (CT_Sommeil)",
+        "description": "Sortir le client du sommeil (CT_Sommeil)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/clients/{numero}/deactivate": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Mettre le client en sommeil (CT_Sommeil)",
+        "description": "Mettre le client en sommeil (CT_Sommeil)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fournisseurs": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Liste fournisseurs (Objets Métiers, ou SQL si filtres fournis)",
+        "description": "Liste fournisseurs (Objets Métiers, ou SQL si filtres fournis)\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ville",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "actif",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Créer un fournisseur",
+        "description": "Créer un fournisseur\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFournisseurRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fournisseurs/{numero}": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Fiche fournisseur par numéro (OM + enrichissement SQL)",
+        "description": "Fiche fournisseur par numéro (OM + enrichissement SQL)\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Modifier un fournisseur",
+        "description": "Modifier un fournisseur\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateFournisseurRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Supprimer un fournisseur",
+        "description": "Supprimer un fournisseur\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fournisseurs/{numero}/contacts": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Contacts du fournisseur (F_CONTACTT)",
+        "description": "Contacts du fournisseur (F_CONTACTT)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fournisseurs/{numero}/documents": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Pièces d'achat du fournisseur (F_DOCENTETE)",
+        "description": "Pièces d'achat du fournisseur (F_DOCENTETE)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "docType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fournisseurs/{numero}/ecritures": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Écritures comptables du fournisseur",
+        "description": "Écritures comptables du fournisseur\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fournisseurs/{numero}/historique": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Historique consolidé (docs/écritures SQL si dispo)",
+        "description": "Historique consolidé (docs/écritures SQL si dispo)\n\n**Catégorie :** `lecture` · **Prérequis :** `aucun prérequis`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fournisseurs/{numero}/activate": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Sortir le fournisseur du sommeil (CT_Sommeil)",
+        "description": "Sortir le fournisseur du sommeil (CT_Sommeil)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/fournisseurs/{numero}/deactivate": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Mettre le fournisseur en sommeil (CT_Sommeil)",
+        "description": "Mettre le fournisseur en sommeil (CT_Sommeil)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/articles": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Liste articles (FactoryArticle OM prioritaire)",
+        "description": "Liste articles (FactoryArticle OM prioritaire)\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Créer un article",
+        "description": "Créer un article\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateArticleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/articles/{reference}": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Détail article par AR_Ref (OM prioritaire)",
+        "description": "Détail article par AR_Ref (OM prioritaire)\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Modifier un article",
+        "description": "Modifier un article\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateArticleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Supprimer un article",
+        "description": "Supprimer un article\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/tarifs/categories": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Catégories tarifaires nommées (P_CATTARIF)",
+        "description": "Catégories tarifaires nommées (P_CATTARIF)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/tarifs/articles": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Articles avec tarifs par catégorie (pagination, search)",
+        "description": "Articles avec tarifs par catégorie (pagination, search)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/articles/{reference}/tarifs": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Tarifs par catégorie d'un article",
+        "description": "Tarifs par catégorie d'un article\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Modifier les tarifs par catégorie d'un article",
+        "description": "Modifier les tarifs par catégorie d'un article\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateArticleTarifsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/depots": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Liste des dépôts de stock",
+        "description": "Liste des dépôts de stock\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Créer un dépôt de stock",
+        "description": "Créer un dépôt de stock\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDepotRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/articles/{reference}/stock": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Niveaux de stock d'un article (?depot=)",
+        "description": "Niveaux de stock d'un article (?depot=)\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "depot",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/stock": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Liste des stocks (F_ARTSTOCK)",
+        "description": "Liste des stocks (F_ARTSTOCK)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/stock/mouvements": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Créer un mouvement de stock (entrée/sortie/virement)",
+        "description": "Créer un mouvement de stock (entrée/sortie/virement)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMouvementStockRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/stock/{reference}/depots": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Stock par dépôt d'un article (SQL, repli OM si SQL désactivé)",
+        "description": "Stock par dépôt d'un article (SQL, repli OM si SQL désactivé)\n\n**Catégorie :** `lecture` · **Prérequis :** `aucun prérequis`",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/stock/disponibilite": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Disponibilité pour une liste de lignes (SQL, repli OM si SQL désactivé)",
+        "description": "Disponibilité pour une liste de lignes (SQL, repli OM si SQL désactivé)\n\n**Catégorie :** `lecture` · **Prérequis :** `aucun prérequis`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/devis": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Créer un devis (raccourci historique)",
+        "description": "Créer un devis (raccourci historique)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDevisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/documents": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Liste des pièces de vente (F_DOCENTETE)",
+        "description": "Liste des pièces de vente (F_DOCENTETE)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "docType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tiers",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Créer un document de vente (devis, commande, facture…)",
+        "description": "Créer un document de vente (devis, commande, facture…)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDevisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/documents/schema": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Schémas d'enregistrement, tous types de document",
+        "description": "Schémas d'enregistrement, tous types de document\n\n**Catégorie :** `systeme` · **Prérequis :** `aucun prérequis`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/documents/schema/{type}": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Schéma d'un type de document",
+        "description": "Schéma d'un type de document\n\n**Catégorie :** `systeme` · **Prérequis :** `aucun prérequis`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/documents/{type}/{piece}": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Relire une pièce complète (valorisée par l'OM)",
+        "description": "Relire une pièce complète (valorisée par l'OM)\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Modifier l'en-tête d'une pièce (référence, date)",
+        "description": "Modifier l'en-tête d'une pièce (référence, date)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDocumentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Supprimer une pièce entière",
+        "description": "Supprimer une pièce entière\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/documents/{type}/{piece}/pdf": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Télécharger la pièce de vente en PDF",
+        "description": "Télécharger la pièce de vente en PDF\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "envelope",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/documents/{type}/{piece}/historique": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Filiation amont/aval de la pièce (devis→…→facture)",
+        "description": "Filiation amont/aval de la pièce (devis→…→facture)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/documents/{type}/{piece}/lignes": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Ajouter des lignes à une pièce existante",
+        "description": "Ajouter des lignes à une pièce existante\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddDocumentLinesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/documents/{type}/{piece}/lignes/{numero}": {
+      "delete": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Supprimer une ligne d'une pièce",
+        "description": "Supprimer une ligne d'une pièce\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/documents/{type}/{piece}/transform": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Transformer une pièce de vente (devis→commande→BL→facture)",
+        "description": "Transformer une pièce de vente (devis→commande→BL→facture)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransformDocumentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/achats": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Liste des pièces d'achat (F_DOCENTETE, DO_Domaine=1)",
+        "description": "Liste des pièces d'achat (F_DOCENTETE, DO_Domaine=1)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "docType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tiers",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Créer un document d'achat (demande, commande, réception, facture…)",
+        "description": "Créer un document d'achat (demande, commande, réception, facture…)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAchatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/achats/{type}/{piece}": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Relire une pièce d'achat complète (valorisée par l'OM)",
+        "description": "Relire une pièce d'achat complète (valorisée par l'OM)\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Modifier l'en-tête d'une pièce d'achat (référence, date)",
+        "description": "Modifier l'en-tête d'une pièce d'achat (référence, date)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDocumentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Supprimer une pièce d'achat entière",
+        "description": "Supprimer une pièce d'achat entière\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/achats/{type}/{piece}/pdf": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Télécharger la pièce d'achat en PDF",
+        "description": "Télécharger la pièce d'achat en PDF\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "envelope",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/achats/{type}/{piece}/historique": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Filiation amont/aval de la pièce d'achat",
+        "description": "Filiation amont/aval de la pièce d'achat\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/achats/{type}/{piece}/lignes": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Ajouter des lignes à une pièce d'achat existante",
+        "description": "Ajouter des lignes à une pièce d'achat existante\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddAchatLinesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/achats/{type}/{piece}/lignes/{numero}": {
+      "delete": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Supprimer une ligne d'une pièce d'achat",
+        "description": "Supprimer une ligne d'une pièce d'achat\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/achats/{type}/{piece}/transform": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Transformer une pièce d'achat",
+        "description": "Transformer une pièce d'achat\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransformDocumentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ecritures": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Liste des écritures comptables (F_ECRITUREC)",
+        "description": "Liste des écritures comptables (F_ECRITUREC)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "journal",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "compteGeneral",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "compteTiers",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Créer une écriture comptable équilibrée (F_ECRITUREC)",
+        "description": "Créer une écriture comptable équilibrée (F_ECRITUREC)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEcritureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ecritures/{ecNo}": {
+      "put": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Modifier une écriture comptable (par EC_No)",
+        "description": "Modifier une écriture comptable (par EC_No)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "ecNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEcritureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Supprimer une écriture comptable (par EC_No)",
+        "description": "Supprimer une écriture comptable (par EC_No)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "ecNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/reglements": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Liste des règlements ou échéances ouvertes",
+        "description": "Liste des règlements ou échéances ouvertes\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "tiers",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Créer un règlement (sans imputation d'échéance)",
+        "description": "Créer un règlement (sans imputation d'échéance)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReglementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/journaux": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Liste des journaux comptables (F_JOURNAUX)",
+        "description": "Liste des journaux comptables (F_JOURNAUX)\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Créer un journal",
+        "description": "Créer un journal\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateJournalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/journaux/{numero}": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Fiche journal par numéro",
+        "description": "Fiche journal par numéro\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Modifier un journal",
+        "description": "Modifier un journal\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateJournalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Supprimer un journal",
+        "description": "Supprimer un journal\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/familles": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Liste des familles d'article (F_FAMILLE)",
+        "description": "Liste des familles d'article (F_FAMILLE)\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Créer une famille",
+        "description": "Créer une famille\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFamilleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/familles/{code}": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Fiche famille par code",
+        "description": "Fiche famille par code\n\n**Catégorie :** `lecture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Modifier une famille",
+        "description": "Modifier une famille\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateFamilleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Supprimer une famille",
+        "description": "Supprimer une famille\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/sql/tables": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Liste des tables SQL",
+        "description": "Liste des tables SQL\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/sql/tables/{table}/columns": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Colonnes d'une table",
+        "description": "Colonnes d'une table\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/sql/tables/{table}/rows": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Lignes paginées (?limit=&offset=)",
+        "description": "Lignes paginées (?limit=&offset=)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/sql/tables/{table}/entry": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Ligne par clé (?keyColumn=&keyValue=)",
+        "description": "Ligne par clé (?keyColumn=&keyValue=)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "keyColumn",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "keyValue",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/transformations": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Transformation générique vente/achat (devis→commande→BL→facture)",
+        "description": "Transformation générique vente/achat (devis→commande→BL→facture)\n\n**Catégorie :** `ecriture` · **Prérequis :** `om`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransformDocumentRequestWrapper"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/capabilities": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Capacités OM + tables SQL si SqlRead prêt",
+        "description": "Capacités OM + tables SQL si SqlRead prêt\n\n**Catégorie :** `systeme` · **Prérequis :** `aucun prérequis`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/taxes": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Codes taxe (F_TAXE) lus par le pont",
+        "description": "Codes taxe (F_TAXE) lus par le pont\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "sens",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/comptabilite/etats": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Grand livre, balance, balance âgée",
+        "description": "Grand livre, balance, balance âgée\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "compte",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/comptabilite/modules": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Sonde analytique, immos, lots, banque",
+        "description": "Sonde analytique, immos, lots, banque\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/budgets": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Budgets F_BUDGET filtrés par année / intervalle de dates / recherche",
+        "description": "Budgets F_BUDGET filtrés par année / intervalle de dates / recherche\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/comptabilite/budgets": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Alias budgets (année, dateFrom, dateTo, search)",
+        "description": "Alias budgets (année, dateFrom, dateTo, search)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/comptabilite/rapprochement": {
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Pointage bancaire",
+        "description": "Pointage bancaire\n\n**Catégorie :** `ecriture` · **Prérequis :** `sql`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PointerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/stock/inventaire": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Lignes de stock pour comptage",
+        "description": "Lignes de stock pour comptage\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/lettrages": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Écritures non lettrées (SQL du pont, pas d'OM lettrage)",
+        "description": "Écritures non lettrées (SQL du pont, pas d'OM lettrage)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "tiers",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Lettrage transactionnel sur le serveur Sage",
+        "description": "Lettrage transactionnel sur le serveur Sage\n\n**Catégorie :** `ecriture` · **Prérequis :** `sql`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LettrageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Délettrage sur le serveur Sage",
+        "description": "Délettrage sur le serveur Sage\n\n**Catégorie :** `ecriture` · **Prérequis :** `sql`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DelettrageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/inventaires": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Stock pour inventaire (F_ARTSTOCK)",
+        "description": "Stock pour inventaire (F_ARTSTOCK)\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Écart d'inventaire : utiliser POST /api/stock/mouvements",
+        "description": "Écart d'inventaire : utiliser POST /api/stock/mouvements\n\n**Catégorie :** `ecriture` · **Prérequis :** `unsupported`",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/analytique": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Écritures analytiques et budgets si les tables existent",
+        "description": "Écritures analytiques et budgets si les tables existent\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/rapprochements": {
+      "get": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Écritures de trésorerie et colonne de pointage",
+        "description": "Écritures de trésorerie et colonne de pointage\n\n**Catégorie :** `lecture` · **Prérequis :** `sql`",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SageBridge"
+        ],
+        "summary": "Pointer / dépointer EC_Point",
+        "description": "Pointer / dépointer EC_Point\n\n**Catégorie :** `ecriture` · **Prérequis :** `sql`",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PointerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/swagger": {
+      "get": {
+        "tags": [
+          "systeme"
+        ],
+        "summary": "Documentation Swagger UI (OpenAPI)",
+        "description": "Documentation Swagger UI (OpenAPI)\n\n**Catégorie :** `systeme` · **Prérequis :** `aucun prérequis`",
+        "operationId": "get_swagger",
+        "responses": {
+          "200": {
+            "description": "Succès (JSON)"
+          },
+          "400": {
+            "description": "Requête invalide / erreur métier Sage"
+          },
+          "401": {
+            "description": "X-Bridge-Key manquant ou invalide"
+          },
+          "404": {
+            "description": "Ressource introuvable"
+          },
+          "501": {
+            "description": "Non supporté par les Objets Métiers"
+          },
+          "503": {
+            "description": "OM ou SQL indisponible"
+          }
+        }
+      }
+    },
+    "/swagger/v1/swagger.json": {
+      "get": {
+        "tags": [
+          "systeme"
+        ],
+        "summary": "Spécification OpenAPI JSON",
+        "description": "Spécification OpenAPI JSON\n\n**Catégorie :** `systeme` · **Prérequis :** `aucun prérequis`",
+        "operationId": "get_swagger_v1_swagger.json",
+        "responses": {
+          "200": {
+            "description": "Succès (JSON)"
+          },
+          "400": {
+            "description": "Requête invalide / erreur métier Sage"
+          },
+          "401": {
+            "description": "X-Bridge-Key manquant ou invalide"
+          },
+          "404": {
+            "description": "Ressource introuvable"
+          },
+          "501": {
+            "description": "Non supporté par les Objets Métiers"
+          },
+          "503": {
+            "description": "OM ou SQL indisponible"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AddAchatLinesRequest": {
+        "type": "object",
+        "properties": {
+          "docType": {
+            "type": "string",
+            "nullable": true
+          },
+          "piece": {
+            "type": "string",
+            "nullable": true
+          },
+          "lignes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DocumentLine"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AddDocumentLinesRequest": {
+        "type": "object",
+        "properties": {
+          "docType": {
+            "type": "string",
+            "nullable": true
+          },
+          "piece": {
+            "type": "string",
+            "nullable": true
+          },
+          "lignes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DocumentLine"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ArticleTarifInput": {
+        "type": "object",
+        "properties": {
+          "categorie": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "prix": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "coefficient": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "remise": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "intitule": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateAchatRequest": {
+        "type": "object",
+        "properties": {
+          "fournisseurNumero": {
+            "type": "string",
+            "nullable": true
+          },
+          "lignes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DocumentLine"
+            },
+            "nullable": true
+          },
+          "docType": {
+            "type": "string",
+            "nullable": true
+          },
+          "reference": {
+            "type": "string",
+            "nullable": true
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "statut": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateArticleRequest": {
+        "type": "object",
+        "properties": {
+          "designation": {
+            "type": "string",
+            "nullable": true
+          },
+          "reference": {
+            "type": "string",
+            "nullable": true
+          },
+          "prixVente": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "famille": {
+            "type": "string",
+            "nullable": true
+          },
+          "unite": {
+            "type": "string",
+            "nullable": true
+          },
+          "nature": {
+            "type": "string",
+            "nullable": true
+          },
+          "typeArticle": {
+            "type": "string",
+            "nullable": true
+          },
+          "suiviStock": {
+            "type": "string",
+            "nullable": true
+          },
+          "prixAchat": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "prixRevient": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "coefficient": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateClientRequest": {
+        "type": "object",
+        "properties": {
+          "intitule": {
+            "type": "string",
+            "nullable": true
+          },
+          "numero": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "telephone": {
+            "type": "string",
+            "nullable": true
+          },
+          "adresse": {
+            "type": "string",
+            "nullable": true
+          },
+          "complement": {
+            "type": "string",
+            "nullable": true
+          },
+          "codePostal": {
+            "type": "string",
+            "nullable": true
+          },
+          "ville": {
+            "type": "string",
+            "nullable": true
+          },
+          "pays": {
+            "type": "string",
+            "nullable": true
+          },
+          "telecopie": {
+            "type": "string",
+            "nullable": true
+          },
+          "commentaire": {
+            "type": "string",
+            "nullable": true
+          },
+          "qualite": {
+            "type": "string",
+            "nullable": true
+          },
+          "sommeil": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "plafondCredit": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateDepotRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "intitule": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateDevisRequest": {
+        "type": "object",
+        "properties": {
+          "clientNumero": {
+            "type": "string",
+            "nullable": true
+          },
+          "lignes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DocumentLine"
+            },
+            "nullable": true
+          },
+          "docType": {
+            "type": "string",
+            "nullable": true
+          },
+          "reference": {
+            "type": "string",
+            "nullable": true
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "statut": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateEcritureRequest": {
+        "type": "object",
+        "properties": {
+          "journal": {
+            "type": "string",
+            "nullable": true
+          },
+          "lignes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EcritureLigne"
+            },
+            "nullable": true
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "piece": {
+            "type": "string",
+            "nullable": true
+          },
+          "reference": {
+            "type": "string",
+            "nullable": true
+          },
+          "libelle": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateFamilleRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "intitule": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateFournisseurRequest": {
+        "type": "object",
+        "properties": {
+          "intitule": {
+            "type": "string",
+            "nullable": true
+          },
+          "numero": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "telephone": {
+            "type": "string",
+            "nullable": true
+          },
+          "adresse": {
+            "type": "string",
+            "nullable": true
+          },
+          "complement": {
+            "type": "string",
+            "nullable": true
+          },
+          "codePostal": {
+            "type": "string",
+            "nullable": true
+          },
+          "ville": {
+            "type": "string",
+            "nullable": true
+          },
+          "pays": {
+            "type": "string",
+            "nullable": true
+          },
+          "telecopie": {
+            "type": "string",
+            "nullable": true
+          },
+          "commentaire": {
+            "type": "string",
+            "nullable": true
+          },
+          "qualite": {
+            "type": "string",
+            "nullable": true
+          },
+          "sommeil": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateJournalRequest": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "string",
+            "nullable": true
+          },
+          "intitule": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateMouvementStockRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "lignes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MouvementStockLigne"
+            },
+            "nullable": true
+          },
+          "depot": {
+            "type": "string",
+            "nullable": true
+          },
+          "depotDestination": {
+            "type": "string",
+            "nullable": true
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "reference": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateReglementRequest": {
+        "type": "object",
+        "properties": {
+          "tiersNumero": {
+            "type": "string",
+            "nullable": true
+          },
+          "tiersType": {
+            "type": "string",
+            "nullable": true
+          },
+          "montant": {
+            "type": "number",
+            "format": "double"
+          },
+          "journal": {
+            "type": "string",
+            "nullable": true
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "mode": {
+            "type": "string",
+            "nullable": true
+          },
+          "compteGeneral": {
+            "type": "string",
+            "nullable": true
+          },
+          "reference": {
+            "type": "string",
+            "nullable": true
+          },
+          "libelle": {
+            "type": "string",
+            "nullable": true
+          },
+          "piece": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DelettrageRequest": {
+        "type": "object",
+        "properties": {
+          "tiers": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DocumentLine": {
+        "type": "object",
+        "properties": {
+          "referenceArticle": {
+            "type": "string",
+            "nullable": true
+          },
+          "quantite": {
+            "type": "number",
+            "format": "double"
+          },
+          "prixUnitaire": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "designation": {
+            "type": "string",
+            "nullable": true
+          },
+          "remise": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "codeTaxe": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "EcritureLigne": {
+        "type": "object",
+        "properties": {
+          "compteGeneral": {
+            "type": "string",
+            "nullable": true
+          },
+          "sens": {
+            "type": "string",
+            "nullable": true
+          },
+          "montant": {
+            "type": "number",
+            "format": "double"
+          },
+          "compteTiers": {
+            "type": "string",
+            "nullable": true
+          },
+          "libelle": {
+            "type": "string",
+            "nullable": true
+          },
+          "piece": {
+            "type": "string",
+            "nullable": true
+          },
+          "devise": {
+            "type": "string",
+            "nullable": true
+          },
+          "montantDevise": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "codeTaxe": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LettrageRequest": {
+        "type": "object",
+        "properties": {
+          "tiers": {
+            "type": "string",
+            "nullable": true
+          },
+          "ecNos": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "MouvementStockLigne": {
+        "type": "object",
+        "properties": {
+          "referenceArticle": {
+            "type": "string",
+            "nullable": true
+          },
+          "quantite": {
+            "type": "number",
+            "format": "double"
+          },
+          "prixUnitaire": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PointerRequest": {
+        "type": "object",
+        "properties": {
+          "ecNos": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "pointe": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TransformDocumentRequest": {
+        "type": "object",
+        "properties": {
+          "targetDocType": {
+            "type": "string",
+            "nullable": true
+          },
+          "mode": {
+            "type": "string",
+            "nullable": true
+          },
+          "lignes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransformLineSelection"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TransformDocumentRequestWrapper": {
+        "type": "object",
+        "properties": {
+          "sourceType": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceId": {
+            "type": "string",
+            "nullable": true
+          },
+          "targetType": {
+            "type": "string",
+            "nullable": true
+          },
+          "domaine": {
+            "type": "string",
+            "nullable": true
+          },
+          "mode": {
+            "type": "string",
+            "nullable": true
+          },
+          "docType": {
+            "type": "string",
+            "nullable": true
+          },
+          "piece": {
+            "type": "string",
+            "nullable": true
+          },
+          "targetDocType": {
+            "type": "string",
+            "nullable": true
+          },
+          "lignes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransformLineSelection"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TransformLineSelection": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "quantite": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateArticleRequest": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "nullable": true
+          },
+          "designation": {
+            "type": "string",
+            "nullable": true
+          },
+          "prixVente": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "famille": {
+            "type": "string",
+            "nullable": true
+          },
+          "unite": {
+            "type": "string",
+            "nullable": true
+          },
+          "prixAchat": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "prixRevient": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "coefficient": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateArticleTarifsRequest": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "nullable": true
+          },
+          "tarifs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArticleTarifInput"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateClientRequest": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "string",
+            "nullable": true
+          },
+          "intitule": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "telephone": {
+            "type": "string",
+            "nullable": true
+          },
+          "adresse": {
+            "type": "string",
+            "nullable": true
+          },
+          "complement": {
+            "type": "string",
+            "nullable": true
+          },
+          "codePostal": {
+            "type": "string",
+            "nullable": true
+          },
+          "ville": {
+            "type": "string",
+            "nullable": true
+          },
+          "pays": {
+            "type": "string",
+            "nullable": true
+          },
+          "telecopie": {
+            "type": "string",
+            "nullable": true
+          },
+          "commentaire": {
+            "type": "string",
+            "nullable": true
+          },
+          "qualite": {
+            "type": "string",
+            "nullable": true
+          },
+          "sommeil": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "plafondCredit": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateDocumentRequest": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "nullable": true
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "statut": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateEcritureRequest": {
+        "type": "object",
+        "properties": {
+          "ecNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "montant": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "sens": {
+            "type": "string",
+            "nullable": true
+          },
+          "libelle": {
+            "type": "string",
+            "nullable": true
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateFamilleRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "intitule": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateFournisseurRequest": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "string",
+            "nullable": true
+          },
+          "intitule": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "telephone": {
+            "type": "string",
+            "nullable": true
+          },
+          "adresse": {
+            "type": "string",
+            "nullable": true
+          },
+          "complement": {
+            "type": "string",
+            "nullable": true
+          },
+          "codePostal": {
+            "type": "string",
+            "nullable": true
+          },
+          "ville": {
+            "type": "string",
+            "nullable": true
+          },
+          "pays": {
+            "type": "string",
+            "nullable": true
+          },
+          "telecopie": {
+            "type": "string",
+            "nullable": true
+          },
+          "commentaire": {
+            "type": "string",
+            "nullable": true
+          },
+          "qualite": {
+            "type": "string",
+            "nullable": true
+          },
+          "sommeil": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateJournalRequest": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "string",
+            "nullable": true
+          },
+          "intitule": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "BridgeKey": {
+        "type": "apiKey",
+        "description": "Clé partagée (Security:ApiKey). Obligatoire sur /api/* si configurée.",
+        "name": "X-Bridge-Key",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {
+      "BridgeKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "systeme",
+      "description": "Santé, diagnostics, catalogue"
+    },
+    {
+      "name": "lecture",
+      "description": "Lectures (OM prioritaire)"
+    },
+    {
+      "name": "ecriture",
+      "description": "Écritures Objets Métiers"
+    }
+  ],
+  "x-sagec-snapshot": {
+    "commit": "f4fe626",
+    "generated": "2026-12-19",
+    "ref": "HEAD"
+  }
+}
