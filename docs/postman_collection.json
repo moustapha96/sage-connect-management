@@ -1,0 +1,4306 @@
+{
+  "info": {
+    "name": "Sage Bridge / Sage-C API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Version v2 · Référence intégrée (code du service au 2026-12-19, commit f4fe626)"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5080"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Achats",
+      "item": [
+        {
+          "name": "GET /api/achats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/achats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "achats"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "docType",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "tiers",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateFrom",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateTo",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Liste des pièces d'achat (F_DOCENTETE, DO_Domaine=1)"
+          }
+        },
+        {
+          "name": "POST /api/achats",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/achats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "achats"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Créer un document d'achat (demande, commande, réception, facture…)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fournisseurNumero\": \"string\",\n  \"lignes\": [\n    {\n      \"referenceArticle\": \"string\",\n      \"quantite\": 0.0,\n      \"prixUnitaire\": 0.0,\n      \"designation\": \"string\",\n      \"remise\": 0.0,\n      \"codeTaxe\": \"string\"\n    }\n  ],\n  \"docType\": \"string\",\n  \"reference\": \"string\",\n  \"date\": \"2026-01-31T00:00:00\",\n  \"statut\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/achats/{type}/{piece}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/achats/{type}/{piece}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "achats",
+                ":type",
+                ":piece"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Relire une pièce d'achat complète (valorisée par l'OM)"
+          }
+        },
+        {
+          "name": "PUT /api/achats/{type}/{piece}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/achats/{type}/{piece}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "achats",
+                ":type",
+                ":piece"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Modifier l'en-tête d'une pièce d'achat (référence, date)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"string\",\n  \"date\": \"2026-01-31T00:00:00\",\n  \"statut\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/achats/{type}/{piece}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/achats/{type}/{piece}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "achats",
+                ":type",
+                ":piece"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Supprimer une pièce d'achat entière"
+          }
+        },
+        {
+          "name": "GET /api/achats/{type}/{piece}/historique",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/achats/{type}/{piece}/historique",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "achats",
+                ":type",
+                ":piece",
+                "historique"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Filiation amont/aval de la pièce d'achat"
+          }
+        },
+        {
+          "name": "POST /api/achats/{type}/{piece}/lignes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/achats/{type}/{piece}/lignes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "achats",
+                ":type",
+                ":piece",
+                "lignes"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Ajouter des lignes à une pièce d'achat existante",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"docType\": \"string\",\n  \"piece\": \"string\",\n  \"lignes\": [\n    {\n      \"referenceArticle\": \"string\",\n      \"quantite\": 0.0,\n      \"prixUnitaire\": 0.0,\n      \"designation\": \"string\",\n      \"remise\": 0.0,\n      \"codeTaxe\": \"string\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/achats/{type}/{piece}/lignes/{numero}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/achats/{type}/{piece}/lignes/{numero}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "achats",
+                ":type",
+                ":piece",
+                "lignes",
+                ":numero"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                },
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Supprimer une ligne d'une pièce d'achat"
+          }
+        },
+        {
+          "name": "GET /api/achats/{type}/{piece}/pdf",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/achats/{type}/{piece}/pdf",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "achats",
+                ":type",
+                ":piece",
+                "pdf"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "envelope",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Télécharger la pièce d'achat en PDF"
+          }
+        },
+        {
+          "name": "POST /api/achats/{type}/{piece}/transform",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/achats/{type}/{piece}/transform",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "achats",
+                ":type",
+                ":piece",
+                "transform"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Transformer une pièce d'achat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"targetDocType\": \"string\",\n  \"mode\": \"string\",\n  \"lignes\": [\n    {\n      \"numero\": 0,\n      \"quantite\": 0.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytique",
+      "item": [
+        {
+          "name": "GET /api/analytique",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytique",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytique"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Écritures analytiques et budgets si les tables existent"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Articles",
+      "item": [
+        {
+          "name": "GET /api/articles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/articles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "articles"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Liste articles (FactoryArticle OM prioritaire)"
+          }
+        },
+        {
+          "name": "POST /api/articles",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/articles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "articles"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Créer un article",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"designation\": \"string\",\n  \"reference\": \"string\",\n  \"prixVente\": 0.0,\n  \"famille\": \"string\",\n  \"unite\": \"string\",\n  \"nature\": \"string\",\n  \"typeArticle\": \"string\",\n  \"suiviStock\": \"string\",\n  \"prixAchat\": 0.0,\n  \"prixRevient\": 0.0,\n  \"coefficient\": 0.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/articles/{reference}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/articles/{reference}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "articles",
+                ":reference"
+              ],
+              "variable": [
+                {
+                  "key": "reference",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Détail article par AR_Ref (OM prioritaire)"
+          }
+        },
+        {
+          "name": "PUT /api/articles/{reference}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/articles/{reference}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "articles",
+                ":reference"
+              ],
+              "variable": [
+                {
+                  "key": "reference",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Modifier un article",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"string\",\n  \"designation\": \"string\",\n  \"prixVente\": 0.0,\n  \"famille\": \"string\",\n  \"unite\": \"string\",\n  \"prixAchat\": 0.0,\n  \"prixRevient\": 0.0,\n  \"coefficient\": 0.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/articles/{reference}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/articles/{reference}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "articles",
+                ":reference"
+              ],
+              "variable": [
+                {
+                  "key": "reference",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Supprimer un article"
+          }
+        },
+        {
+          "name": "GET /api/articles/{reference}/stock",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/articles/{reference}/stock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "articles",
+                ":reference",
+                "stock"
+              ],
+              "variable": [
+                {
+                  "key": "reference",
+                  "value": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "depot",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Niveaux de stock d'un article (?depot=)"
+          }
+        },
+        {
+          "name": "GET /api/articles/{reference}/tarifs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/articles/{reference}/tarifs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "articles",
+                ":reference",
+                "tarifs"
+              ],
+              "variable": [
+                {
+                  "key": "reference",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Tarifs par catégorie d'un article"
+          }
+        },
+        {
+          "name": "PUT /api/articles/{reference}/tarifs",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/articles/{reference}/tarifs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "articles",
+                ":reference",
+                "tarifs"
+              ],
+              "variable": [
+                {
+                  "key": "reference",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Modifier les tarifs par catégorie d'un article",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"string\",\n  \"tarifs\": [\n    {\n      \"categorie\": 0,\n      \"prix\": 0.0,\n      \"coefficient\": 0.0,\n      \"remise\": 0.0,\n      \"intitule\": \"string\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Budgets",
+      "item": [
+        {
+          "name": "GET /api/budgets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/budgets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budgets"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "year",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateFrom",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateTo",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Budgets F_BUDGET filtrés par année / intervalle de dates / recherche"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "item": [
+        {
+          "name": "GET /api/clients",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "ville",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "actif",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Liste clients (Objets Métiers prioritaire)"
+          }
+        },
+        {
+          "name": "POST /api/clients",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Créer un client",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"intitule\": \"string\",\n  \"numero\": \"string\",\n  \"email\": \"string\",\n  \"telephone\": \"string\",\n  \"adresse\": \"string\",\n  \"complement\": \"string\",\n  \"codePostal\": \"string\",\n  \"ville\": \"string\",\n  \"pays\": \"string\",\n  \"telecopie\": \"string\",\n  \"commentaire\": \"string\",\n  \"qualite\": \"string\",\n  \"sommeil\": false,\n  \"plafondCredit\": 0.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/clients/{numero}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{numero}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                ":numero"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Fiche client par numéro (OM ; enrichissement SQL seulement si connecté)"
+          }
+        },
+        {
+          "name": "PUT /api/clients/{numero}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{numero}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                ":numero"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Modifier un client",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": \"string\",\n  \"intitule\": \"string\",\n  \"email\": \"string\",\n  \"telephone\": \"string\",\n  \"adresse\": \"string\",\n  \"complement\": \"string\",\n  \"codePostal\": \"string\",\n  \"ville\": \"string\",\n  \"pays\": \"string\",\n  \"telecopie\": \"string\",\n  \"commentaire\": \"string\",\n  \"qualite\": \"string\",\n  \"sommeil\": false,\n  \"plafondCredit\": 0.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/clients/{numero}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{numero}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                ":numero"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Supprimer un client"
+          }
+        },
+        {
+          "name": "POST /api/clients/{numero}/activate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{numero}/activate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                ":numero",
+                "activate"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Sortir le client du sommeil (CT_Sommeil)"
+          }
+        },
+        {
+          "name": "GET /api/clients/{numero}/contacts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{numero}/contacts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                ":numero",
+                "contacts"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Contacts du client (F_CONTACTT)"
+          }
+        },
+        {
+          "name": "POST /api/clients/{numero}/contacts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{numero}/contacts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                ":numero",
+                "contacts"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Créer un contact client — toujours 501"
+          }
+        },
+        {
+          "name": "POST /api/clients/{numero}/deactivate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{numero}/deactivate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                ":numero",
+                "deactivate"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Mettre le client en sommeil (CT_Sommeil)"
+          }
+        },
+        {
+          "name": "GET /api/clients/{numero}/documents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{numero}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                ":numero",
+                "documents"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "docType",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Pièces de vente du client (F_DOCENTETE)"
+          }
+        },
+        {
+          "name": "GET /api/clients/{numero}/ecritures",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{numero}/ecritures",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                ":numero",
+                "ecritures"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Écritures comptables du client"
+          }
+        },
+        {
+          "name": "GET /api/clients/{numero}/encours",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{numero}/encours",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                ":numero",
+                "encours"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Encours/limite/blocage (CT_Sv*)"
+          }
+        },
+        {
+          "name": "GET /api/clients/{numero}/historique",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{numero}/historique",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                ":numero",
+                "historique"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateFrom",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateTo",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Historique consolidé (encours OM + docs/écritures SQL si dispo)"
+          }
+        },
+        {
+          "name": "GET /api/clients/{numero}/solde",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{numero}/solde",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                ":numero",
+                "solde"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Solde du client"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comptabilite",
+      "item": [
+        {
+          "name": "GET /api/comptabilite/budgets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/comptabilite/budgets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comptabilite",
+                "budgets"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "year",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateFrom",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateTo",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Alias budgets (année, dateFrom, dateTo, search)"
+          }
+        },
+        {
+          "name": "GET /api/comptabilite/etats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/comptabilite/etats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comptabilite",
+                "etats"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "kind",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "compte",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateFrom",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateTo",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "type",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Grand livre, balance, balance âgée"
+          }
+        },
+        {
+          "name": "GET /api/comptabilite/modules",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/comptabilite/modules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comptabilite",
+                "modules"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "kind",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Sonde analytique, immos, lots, banque"
+          }
+        },
+        {
+          "name": "POST /api/comptabilite/rapprochement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/comptabilite/rapprochement",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comptabilite",
+                "rapprochement"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Pointage bancaire",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ecNos\": [\n    0\n  ],\n  \"pointe\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comptabilité",
+      "item": [
+        {
+          "name": "GET /api/ecritures",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ecritures",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ecritures"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "journal",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "compteGeneral",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "compteTiers",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "piece",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateFrom",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateTo",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Liste des écritures comptables (F_ECRITUREC)"
+          }
+        },
+        {
+          "name": "POST /api/ecritures",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ecritures",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ecritures"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Créer une écriture comptable équilibrée (F_ECRITUREC)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"journal\": \"string\",\n  \"lignes\": [\n    {\n      \"compteGeneral\": \"string\",\n      \"sens\": \"string\",\n      \"montant\": 0.0,\n      \"compteTiers\": \"string\",\n      \"libelle\": \"string\",\n      \"piece\": \"string\",\n      \"devise\": \"string\",\n      \"montantDevise\": 0.0,\n      \"codeTaxe\": \"string\"\n    }\n  ],\n  \"date\": \"2026-01-31T00:00:00\",\n  \"piece\": \"string\",\n  \"reference\": \"string\",\n  \"libelle\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT /api/ecritures/{ecNo}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ecritures/{ecNo}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ecritures",
+                ":ecNo"
+              ],
+              "variable": [
+                {
+                  "key": "ecNo",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Modifier une écriture comptable (par EC_No)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ecNo\": 0,\n  \"montant\": 0.0,\n  \"sens\": \"string\",\n  \"libelle\": \"string\",\n  \"date\": \"2026-01-31T00:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/ecritures/{ecNo}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ecritures/{ecNo}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ecritures",
+                ":ecNo"
+              ],
+              "variable": [
+                {
+                  "key": "ecNo",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Supprimer une écriture comptable (par EC_No)"
+          }
+        },
+        {
+          "name": "GET /api/journaux",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/journaux",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journaux"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Liste des journaux comptables (F_JOURNAUX)"
+          }
+        },
+        {
+          "name": "POST /api/journaux",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/journaux",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journaux"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Créer un journal",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": \"string\",\n  \"intitule\": \"string\",\n  \"type\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/journaux/{numero}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/journaux/{numero}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journaux",
+                ":numero"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Fiche journal par numéro"
+          }
+        },
+        {
+          "name": "PUT /api/journaux/{numero}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/journaux/{numero}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journaux",
+                ":numero"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Modifier un journal",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": \"string\",\n  \"intitule\": \"string\",\n  \"type\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/journaux/{numero}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/journaux/{numero}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journaux",
+                ":numero"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Supprimer un journal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Devis",
+      "item": [
+        {
+          "name": "POST /api/devis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/devis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "devis"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Créer un devis (raccourci historique)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientNumero\": \"string\",\n  \"lignes\": [\n    {\n      \"referenceArticle\": \"string\",\n      \"quantite\": 0.0,\n      \"prixUnitaire\": 0.0,\n      \"designation\": \"string\",\n      \"remise\": 0.0,\n      \"codeTaxe\": \"string\"\n    }\n  ],\n  \"docType\": \"string\",\n  \"reference\": \"string\",\n  \"date\": \"2026-01-31T00:00:00\",\n  \"statut\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "item": [
+        {
+          "name": "GET /api/documents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "documents"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "docType",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "tiers",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateFrom",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateTo",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Liste des pièces de vente (F_DOCENTETE)"
+          }
+        },
+        {
+          "name": "POST /api/documents",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "documents"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Créer un document de vente (devis, commande, facture…)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientNumero\": \"string\",\n  \"lignes\": [\n    {\n      \"referenceArticle\": \"string\",\n      \"quantite\": 0.0,\n      \"prixUnitaire\": 0.0,\n      \"designation\": \"string\",\n      \"remise\": 0.0,\n      \"codeTaxe\": \"string\"\n    }\n  ],\n  \"docType\": \"string\",\n  \"reference\": \"string\",\n  \"date\": \"2026-01-31T00:00:00\",\n  \"statut\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/documents/schema",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/documents/schema",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                "schema"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Schémas d'enregistrement, tous types de document"
+          }
+        },
+        {
+          "name": "GET /api/documents/schema/{type}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/documents/schema/{type}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                "schema",
+                ":type"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Schéma d'un type de document"
+          }
+        },
+        {
+          "name": "GET /api/documents/{type}/{piece}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/documents/{type}/{piece}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                ":type",
+                ":piece"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Relire une pièce complète (valorisée par l'OM)"
+          }
+        },
+        {
+          "name": "PUT /api/documents/{type}/{piece}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/documents/{type}/{piece}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                ":type",
+                ":piece"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Modifier l'en-tête d'une pièce (référence, date)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"string\",\n  \"date\": \"2026-01-31T00:00:00\",\n  \"statut\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/documents/{type}/{piece}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/documents/{type}/{piece}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                ":type",
+                ":piece"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Supprimer une pièce entière"
+          }
+        },
+        {
+          "name": "GET /api/documents/{type}/{piece}/historique",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/documents/{type}/{piece}/historique",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                ":type",
+                ":piece",
+                "historique"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Filiation amont/aval de la pièce (devis→…→facture)"
+          }
+        },
+        {
+          "name": "POST /api/documents/{type}/{piece}/lignes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/documents/{type}/{piece}/lignes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                ":type",
+                ":piece",
+                "lignes"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Ajouter des lignes à une pièce existante",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"docType\": \"string\",\n  \"piece\": \"string\",\n  \"lignes\": [\n    {\n      \"referenceArticle\": \"string\",\n      \"quantite\": 0.0,\n      \"prixUnitaire\": 0.0,\n      \"designation\": \"string\",\n      \"remise\": 0.0,\n      \"codeTaxe\": \"string\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/documents/{type}/{piece}/lignes/{numero}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/documents/{type}/{piece}/lignes/{numero}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                ":type",
+                ":piece",
+                "lignes",
+                ":numero"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                },
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Supprimer une ligne d'une pièce"
+          }
+        },
+        {
+          "name": "GET /api/documents/{type}/{piece}/pdf",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/documents/{type}/{piece}/pdf",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                ":type",
+                ":piece",
+                "pdf"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "envelope",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Télécharger la pièce de vente en PDF"
+          }
+        },
+        {
+          "name": "POST /api/documents/{type}/{piece}/transform",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/documents/{type}/{piece}/transform",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                ":type",
+                ":piece",
+                "transform"
+              ],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "piece",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Transformer une pièce de vente (devis→commande→BL→facture)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"targetDocType\": \"string\",\n  \"mode\": \"string\",\n  \"lignes\": [\n    {\n      \"numero\": 0,\n      \"quantite\": 0.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dépôts et stock",
+      "item": [
+        {
+          "name": "GET /api/depots",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/depots",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "depots"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Liste des dépôts de stock"
+          }
+        },
+        {
+          "name": "POST /api/depots",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/depots",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "depots"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Créer un dépôt de stock",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"string\",\n  \"intitule\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/stock",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/stock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stock"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Liste des stocks (F_ARTSTOCK)"
+          }
+        },
+        {
+          "name": "POST /api/stock/disponibilite",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/stock/disponibilite",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stock",
+                "disponibilite"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Disponibilité pour une liste de lignes (SQL, repli OM si SQL désactivé)"
+          }
+        },
+        {
+          "name": "GET /api/stock/inventaire",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/stock/inventaire",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stock",
+                "inventaire"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lignes de stock pour comptage"
+          }
+        },
+        {
+          "name": "POST /api/stock/mouvements",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/stock/mouvements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stock",
+                "mouvements"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Créer un mouvement de stock (entrée/sortie/virement)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"string\",\n  \"lignes\": [\n    {\n      \"referenceArticle\": \"string\",\n      \"quantite\": 0.0,\n      \"prixUnitaire\": 0.0\n    }\n  ],\n  \"depot\": \"string\",\n  \"depotDestination\": \"string\",\n  \"date\": \"2026-01-31T00:00:00\",\n  \"reference\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/stock/{reference}/depots",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/stock/{reference}/depots",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stock",
+                ":reference",
+                "depots"
+              ],
+              "variable": [
+                {
+                  "key": "reference",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Stock par dépôt d'un article (SQL, repli OM si SQL désactivé)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Familles",
+      "item": [
+        {
+          "name": "GET /api/familles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/familles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "familles"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Liste des familles d'article (F_FAMILLE)"
+          }
+        },
+        {
+          "name": "POST /api/familles",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/familles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "familles"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Créer une famille",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"string\",\n  \"intitule\": \"string\",\n  \"type\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/familles/{code}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/familles/{code}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "familles",
+                ":code"
+              ],
+              "variable": [
+                {
+                  "key": "code",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Fiche famille par code"
+          }
+        },
+        {
+          "name": "PUT /api/familles/{code}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/familles/{code}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "familles",
+                ":code"
+              ],
+              "variable": [
+                {
+                  "key": "code",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Modifier une famille",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"string\",\n  \"intitule\": \"string\",\n  \"type\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/familles/{code}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/familles/{code}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "familles",
+                ":code"
+              ],
+              "variable": [
+                {
+                  "key": "code",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Supprimer une famille"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fournisseurs",
+      "item": [
+        {
+          "name": "GET /api/fournisseurs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/fournisseurs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fournisseurs"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "ville",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "actif",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Liste fournisseurs (Objets Métiers, ou SQL si filtres fournis)"
+          }
+        },
+        {
+          "name": "POST /api/fournisseurs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/fournisseurs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fournisseurs"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Créer un fournisseur",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"intitule\": \"string\",\n  \"numero\": \"string\",\n  \"email\": \"string\",\n  \"telephone\": \"string\",\n  \"adresse\": \"string\",\n  \"complement\": \"string\",\n  \"codePostal\": \"string\",\n  \"ville\": \"string\",\n  \"pays\": \"string\",\n  \"telecopie\": \"string\",\n  \"commentaire\": \"string\",\n  \"qualite\": \"string\",\n  \"sommeil\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/fournisseurs/{numero}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/fournisseurs/{numero}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fournisseurs",
+                ":numero"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Fiche fournisseur par numéro (OM + enrichissement SQL)"
+          }
+        },
+        {
+          "name": "PUT /api/fournisseurs/{numero}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/fournisseurs/{numero}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fournisseurs",
+                ":numero"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Modifier un fournisseur",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": \"string\",\n  \"intitule\": \"string\",\n  \"email\": \"string\",\n  \"telephone\": \"string\",\n  \"adresse\": \"string\",\n  \"complement\": \"string\",\n  \"codePostal\": \"string\",\n  \"ville\": \"string\",\n  \"pays\": \"string\",\n  \"telecopie\": \"string\",\n  \"commentaire\": \"string\",\n  \"qualite\": \"string\",\n  \"sommeil\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/fournisseurs/{numero}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/fournisseurs/{numero}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fournisseurs",
+                ":numero"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Supprimer un fournisseur"
+          }
+        },
+        {
+          "name": "POST /api/fournisseurs/{numero}/activate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/fournisseurs/{numero}/activate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fournisseurs",
+                ":numero",
+                "activate"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Sortir le fournisseur du sommeil (CT_Sommeil)"
+          }
+        },
+        {
+          "name": "GET /api/fournisseurs/{numero}/contacts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/fournisseurs/{numero}/contacts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fournisseurs",
+                ":numero",
+                "contacts"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Contacts du fournisseur (F_CONTACTT)"
+          }
+        },
+        {
+          "name": "POST /api/fournisseurs/{numero}/deactivate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/fournisseurs/{numero}/deactivate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fournisseurs",
+                ":numero",
+                "deactivate"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Mettre le fournisseur en sommeil (CT_Sommeil)"
+          }
+        },
+        {
+          "name": "GET /api/fournisseurs/{numero}/documents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/fournisseurs/{numero}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fournisseurs",
+                ":numero",
+                "documents"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "docType",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Pièces d'achat du fournisseur (F_DOCENTETE)"
+          }
+        },
+        {
+          "name": "GET /api/fournisseurs/{numero}/ecritures",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/fournisseurs/{numero}/ecritures",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fournisseurs",
+                ":numero",
+                "ecritures"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Écritures comptables du fournisseur"
+          }
+        },
+        {
+          "name": "GET /api/fournisseurs/{numero}/historique",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/fournisseurs/{numero}/historique",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fournisseurs",
+                ":numero",
+                "historique"
+              ],
+              "variable": [
+                {
+                  "key": "numero",
+                  "value": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateFrom",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "dateTo",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Historique consolidé (docs/écritures SQL si dispo)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventaires",
+      "item": [
+        {
+          "name": "GET /api/inventaires",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventaires",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventaires"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Stock pour inventaire (F_ARTSTOCK)"
+          }
+        },
+        {
+          "name": "POST /api/inventaires",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/inventaires",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inventaires"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Écart d'inventaire : utiliser POST /api/stock/mouvements"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lettrages",
+      "item": [
+        {
+          "name": "GET /api/lettrages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/lettrages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lettrages"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "tiers",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Écritures non lettrées (SQL du pont, pas d'OM lettrage)"
+          }
+        },
+        {
+          "name": "POST /api/lettrages",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/lettrages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lettrages"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Lettrage transactionnel sur le serveur Sage",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tiers\": \"string\",\n  \"ecNos\": [\n    0\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/lettrages",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/lettrages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lettrages"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Délettrage sur le serveur Sage",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tiers\": \"string\",\n  \"code\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rapprochements",
+      "item": [
+        {
+          "name": "GET /api/rapprochements",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/rapprochements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rapprochements"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Écritures de trésorerie et colonne de pointage"
+          }
+        },
+        {
+          "name": "POST /api/rapprochements",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/rapprochements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rapprochements"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Pointer / dépointer EC_Point",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ecNos\": [\n    0\n  ],\n  \"pointe\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Règlements",
+      "item": [
+        {
+          "name": "GET /api/reglements",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reglements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reglements"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "tiers",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Liste des règlements ou échéances ouvertes"
+          }
+        },
+        {
+          "name": "POST /api/reglements",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reglements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reglements"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Créer un règlement (sans imputation d'échéance)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tiersNumero\": \"string\",\n  \"tiersType\": \"string\",\n  \"montant\": 0.0,\n  \"journal\": \"string\",\n  \"date\": \"2026-01-31T00:00:00\",\n  \"mode\": \"string\",\n  \"compteGeneral\": \"string\",\n  \"reference\": \"string\",\n  \"libelle\": \"string\",\n  \"piece\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "SQL",
+      "item": [
+        {
+          "name": "GET /api/sql/info",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sql/info",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sql",
+                "info"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Infos détaillées de la base SQL (optionnel, si SqlRead connecté)"
+          }
+        },
+        {
+          "name": "GET /api/sql/tables",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sql/tables",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sql",
+                "tables"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Liste des tables SQL"
+          }
+        },
+        {
+          "name": "GET /api/sql/tables/{table}/columns",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sql/tables/{table}/columns",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sql",
+                "tables",
+                ":table",
+                "columns"
+              ],
+              "variable": [
+                {
+                  "key": "table",
+                  "value": ""
+                }
+              ],
+              "query": []
+            },
+            "description": "Colonnes d'une table"
+          }
+        },
+        {
+          "name": "GET /api/sql/tables/{table}/entry",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sql/tables/{table}/entry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sql",
+                "tables",
+                ":table",
+                "entry"
+              ],
+              "variable": [
+                {
+                  "key": "table",
+                  "value": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "keyColumn",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "keyValue",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Ligne par clé (?keyColumn=&keyValue=)"
+          }
+        },
+        {
+          "name": "GET /api/sql/tables/{table}/rows",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sql/tables/{table}/rows",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sql",
+                "tables",
+                ":table",
+                "rows"
+              ],
+              "variable": [
+                {
+                  "key": "table",
+                  "value": ""
+                }
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Lignes paginées (?limit=&offset=)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tarifs",
+      "item": [
+        {
+          "name": "GET /api/tarifs/articles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tarifs/articles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tarifs",
+                "articles"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Articles avec tarifs par catégorie (pagination, search)"
+          }
+        },
+        {
+          "name": "GET /api/tarifs/categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tarifs/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tarifs",
+                "categories"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Catégories tarifaires nommées (P_CATTARIF)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Taxes",
+      "item": [
+        {
+          "name": "GET /api/taxes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/taxes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "taxes"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "sens",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Codes taxe (F_TAXE) lus par le pont"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transformations",
+      "item": [
+        {
+          "name": "POST /api/transformations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/transformations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "transformations"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Transformation générique vente/achat (devis→commande→BL→facture)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceType\": \"string\",\n  \"sourceId\": \"string\",\n  \"targetType\": \"string\",\n  \"domaine\": \"string\",\n  \"mode\": \"string\",\n  \"docType\": \"string\",\n  \"piece\": \"string\",\n  \"targetDocType\": \"string\",\n  \"lignes\": [\n    {\n      \"numero\": 0,\n      \"quantite\": 0.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Système",
+      "item": [
+        {
+          "name": "GET /",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [],
+              "variable": [],
+              "query": []
+            },
+            "description": "Accueil API"
+          }
+        },
+        {
+          "name": "GET /api/capabilities",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/capabilities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "capabilities"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Capacités OM + tables SQL si SqlRead prêt"
+          }
+        },
+        {
+          "name": "GET /api/om/diagnostics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/om/diagnostics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "om",
+                "diagnostics"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Diagnostic COM (bitness, ProgID détectés/recommandés)"
+          }
+        },
+        {
+          "name": "POST /api/om/reconnect",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/om/reconnect",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "om",
+                "reconnect"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Description non fournie par le service"
+          }
+        },
+        {
+          "name": "GET /api/requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "requests"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "method",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "minStatus",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "maxStatus",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Journal des requêtes HTTP (corps + status)"
+          }
+        },
+        {
+          "name": "DELETE /api/requests",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "requests"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Vider le journal des requêtes"
+          }
+        },
+        {
+          "name": "GET /api/routes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/routes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "routes"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Liste des routes et disponibilité"
+          }
+        },
+        {
+          "name": "GET /api/writes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/writes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "writes"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Catalogue des écritures OM"
+          }
+        },
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "État Sage + SQL + écritures"
+          }
+        },
+        {
+          "name": "GET /ping",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ping",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ping"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Ping léger"
+          }
+        },
+        {
+          "name": "GET /swagger",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/swagger",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "swagger"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Documentation Swagger UI (OpenAPI)"
+          }
+        },
+        {
+          "name": "GET /swagger/v1/swagger.json",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Bridge-Key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/swagger/v1/swagger.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "swagger",
+                "v1",
+                "swagger.json"
+              ],
+              "variable": [],
+              "query": []
+            },
+            "description": "Spécification OpenAPI JSON"
+          }
+        }
+      ]
+    }
+  ]
+}
