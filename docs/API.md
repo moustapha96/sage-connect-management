@@ -51,6 +51,15 @@ Liste des pièces d'achat (F_DOCENTETE, DO_Domaine=1)
 | `limit` | query | integer (int32) | non | — |
 | `offset` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/achats" \
   -H "X-Bridge-Key: <clé API>"
@@ -62,7 +71,22 @@ Créer un document d'achat (demande, commande, réception, facture…)
 
 *Catégorie : Écriture · Prérequis : om*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `CreateAchatRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `fournisseurNumero` | string | non | oui | — |
+| `lignes` | liste de DocumentLine | non | oui | — |
+| `lignes[].referenceArticle` | string | non | oui | — |
+| `lignes[].quantite` | number (double) | non | non | — |
+| `lignes[].prixUnitaire` | number (double) | non | oui | — |
+| `lignes[].designation` | string | non | oui | — |
+| `lignes[].remise` | number (double) | non | oui | — |
+| `lignes[].codeTaxe` | string | non | oui | — |
+| `docType` | string | non | oui | — |
+| `reference` | string | non | oui | — |
+| `date` | string (date-time) | non | oui | — |
+| `statut` | integer (int32) | non | oui | — |
 
 ```json
 {
@@ -83,6 +107,15 @@ Corps de la requête (obligatoire) :
   "statut": 0
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/achats" \
@@ -118,6 +151,15 @@ Relire une pièce d'achat complète (valorisée par l'OM)
 | `type` | path | string | oui | — |
 | `piece` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/achats/<type>/<piece>" \
   -H "X-Bridge-Key: <clé API>"
@@ -134,7 +176,13 @@ Modifier l'en-tête d'une pièce d'achat (référence, date)
 | `type` | path | string | oui | — |
 | `piece` | path | string | oui | — |
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `UpdateDocumentRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `reference` | string | non | oui | — |
+| `date` | string (date-time) | non | oui | — |
+| `statut` | integer (int32) | non | oui | — |
 
 ```json
 {
@@ -143,6 +191,15 @@ Corps de la requête (obligatoire) :
   "statut": 0
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X PUT "http://127.0.0.1:5080/api/achats/<type>/<piece>" \
@@ -166,6 +223,15 @@ Supprimer une pièce d'achat entière
 | `type` | path | string | oui | — |
 | `piece` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X DELETE "http://127.0.0.1:5080/api/achats/<type>/<piece>" \
   -H "X-Bridge-Key: <clé API>"
@@ -181,6 +247,15 @@ Filiation amont/aval de la pièce d'achat
 |---|---|---|---|---|
 | `type` | path | string | oui | — |
 | `piece` | path | string | oui | — |
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/achats/<type>/<piece>/historique" \
@@ -198,7 +273,19 @@ Ajouter des lignes à une pièce d'achat existante
 | `type` | path | string | oui | — |
 | `piece` | path | string | oui | — |
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `AddAchatLinesRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `docType` | string | non | oui | — |
+| `piece` | string | non | oui | — |
+| `lignes` | liste de DocumentLine | non | oui | — |
+| `lignes[].referenceArticle` | string | non | oui | — |
+| `lignes[].quantite` | number (double) | non | non | — |
+| `lignes[].prixUnitaire` | number (double) | non | oui | — |
+| `lignes[].designation` | string | non | oui | — |
+| `lignes[].remise` | number (double) | non | oui | — |
+| `lignes[].codeTaxe` | string | non | oui | — |
 
 ```json
 {
@@ -216,6 +303,15 @@ Corps de la requête (obligatoire) :
   ]
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/achats/<type>/<piece>/lignes" \
@@ -249,6 +345,15 @@ Supprimer une ligne d'une pièce d'achat
 | `piece` | path | string | oui | — |
 | `numero` | path | integer (int32) | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X DELETE "http://127.0.0.1:5080/api/achats/<type>/<piece>/lignes/<numero>" \
   -H "X-Bridge-Key: <clé API>"
@@ -266,6 +371,15 @@ Télécharger la pièce d'achat en PDF
 | `piece` | path | string | oui | — |
 | `envelope` | query | boolean | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/achats/<type>/<piece>/pdf" \
   -H "X-Bridge-Key: <clé API>"
@@ -282,7 +396,15 @@ Transformer une pièce d'achat
 | `type` | path | string | oui | — |
 | `piece` | path | string | oui | — |
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `TransformDocumentRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `targetDocType` | string | non | oui | — |
+| `mode` | string | non | oui | — |
+| `lignes` | liste de TransformLineSelection | non | oui | — |
+| `lignes[].numero` | integer (int32) | non | non | — |
+| `lignes[].quantite` | number (double) | non | oui | — |
 
 ```json
 {
@@ -296,6 +418,15 @@ Corps de la requête (obligatoire) :
   ]
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/achats/<type>/<piece>/transform" \
@@ -325,6 +456,15 @@ curl -X POST "http://127.0.0.1:5080/api/achats/<type>/<piece>/transform" \
 |---|---|---|---|---|
 | `limit` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/analytique" \
   -H "X-Bridge-Key: <clé API>"
@@ -342,6 +482,15 @@ Liste articles (FactoryArticle OM prioritaire)
 |---|---|---|---|---|
 | `limit` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/articles" \
   -H "X-Bridge-Key: <clé API>"
@@ -353,7 +502,21 @@ Créer un article
 
 *Catégorie : Écriture · Prérequis : om*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `CreateArticleRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `designation` | string | non | oui | — |
+| `reference` | string | non | oui | — |
+| `prixVente` | number (double) | non | oui | — |
+| `famille` | string | non | oui | — |
+| `unite` | string | non | oui | — |
+| `nature` | string | non | oui | — |
+| `typeArticle` | string | non | oui | — |
+| `suiviStock` | string | non | oui | — |
+| `prixAchat` | number (double) | non | oui | — |
+| `prixRevient` | number (double) | non | oui | — |
+| `coefficient` | number (double) | non | oui | — |
 
 ```json
 {
@@ -370,6 +533,15 @@ Corps de la requête (obligatoire) :
   "coefficient": 0.0
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/articles" \
@@ -400,6 +572,15 @@ Détail article par AR_Ref (OM prioritaire)
 |---|---|---|---|---|
 | `reference` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/articles/<reference>" \
   -H "X-Bridge-Key: <clé API>"
@@ -415,7 +596,18 @@ Modifier un article
 |---|---|---|---|---|
 | `reference` | path | string | oui | — |
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `UpdateArticleRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `reference` | string | non | oui | — |
+| `designation` | string | non | oui | — |
+| `prixVente` | number (double) | non | oui | — |
+| `famille` | string | non | oui | — |
+| `unite` | string | non | oui | — |
+| `prixAchat` | number (double) | non | oui | — |
+| `prixRevient` | number (double) | non | oui | — |
+| `coefficient` | number (double) | non | oui | — |
 
 ```json
 {
@@ -429,6 +621,15 @@ Corps de la requête (obligatoire) :
   "coefficient": 0.0
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X PUT "http://127.0.0.1:5080/api/articles/<reference>" \
@@ -456,6 +657,15 @@ Supprimer un article
 |---|---|---|---|---|
 | `reference` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X DELETE "http://127.0.0.1:5080/api/articles/<reference>" \
   -H "X-Bridge-Key: <clé API>"
@@ -472,6 +682,15 @@ Niveaux de stock d'un article (?depot=)
 | `reference` | path | string | oui | — |
 | `depot` | query | string | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/articles/<reference>/stock" \
   -H "X-Bridge-Key: <clé API>"
@@ -486,6 +705,15 @@ Tarifs par catégorie d'un article
 | Paramètre | Où | Type | Obligatoire | Description |
 |---|---|---|---|---|
 | `reference` | path | string | oui | — |
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/articles/<reference>/tarifs" \
@@ -502,7 +730,17 @@ Modifier les tarifs par catégorie d'un article
 |---|---|---|---|---|
 | `reference` | path | string | oui | — |
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `UpdateArticleTarifsRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `reference` | string | non | oui | — |
+| `tarifs` | liste de ArticleTarifInput | non | oui | — |
+| `tarifs[].categorie` | integer (int32) | non | oui | — |
+| `tarifs[].prix` | number (double) | non | oui | — |
+| `tarifs[].coefficient` | number (double) | non | oui | — |
+| `tarifs[].remise` | number (double) | non | oui | — |
+| `tarifs[].intitule` | string | non | oui | — |
 
 ```json
 {
@@ -518,6 +756,15 @@ Corps de la requête (obligatoire) :
   ]
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X PUT "http://127.0.0.1:5080/api/articles/<reference>/tarifs" \
@@ -553,6 +800,15 @@ Budgets F_BUDGET filtrés par année / intervalle de dates / recherche
 | `search` | query | string | non | — |
 | `limit` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/budgets" \
   -H "X-Bridge-Key: <clé API>"
@@ -574,6 +830,15 @@ Liste clients (Objets Métiers prioritaire)
 | `limit` | query | integer (int32) | non | — |
 | `offset` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/clients" \
   -H "X-Bridge-Key: <clé API>"
@@ -585,7 +850,24 @@ Créer un client
 
 *Catégorie : Écriture · Prérequis : om*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `CreateClientRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `intitule` | string | non | oui | — |
+| `numero` | string | non | oui | — |
+| `email` | string | non | oui | — |
+| `telephone` | string | non | oui | — |
+| `adresse` | string | non | oui | — |
+| `complement` | string | non | oui | — |
+| `codePostal` | string | non | oui | — |
+| `ville` | string | non | oui | — |
+| `pays` | string | non | oui | — |
+| `telecopie` | string | non | oui | — |
+| `commentaire` | string | non | oui | — |
+| `qualite` | string | non | oui | — |
+| `sommeil` | boolean | non | oui | — |
+| `plafondCredit` | number (double) | non | oui | — |
 
 ```json
 {
@@ -605,6 +887,15 @@ Corps de la requête (obligatoire) :
   "plafondCredit": 0.0
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/clients" \
@@ -638,6 +929,15 @@ Fiche client par numéro (OM ; enrichissement SQL seulement si connecté)
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/clients/<numero>" \
   -H "X-Bridge-Key: <clé API>"
@@ -653,7 +953,24 @@ Modifier un client
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `UpdateClientRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `numero` | string | non | oui | — |
+| `intitule` | string | non | oui | — |
+| `email` | string | non | oui | — |
+| `telephone` | string | non | oui | — |
+| `adresse` | string | non | oui | — |
+| `complement` | string | non | oui | — |
+| `codePostal` | string | non | oui | — |
+| `ville` | string | non | oui | — |
+| `pays` | string | non | oui | — |
+| `telecopie` | string | non | oui | — |
+| `commentaire` | string | non | oui | — |
+| `qualite` | string | non | oui | — |
+| `sommeil` | boolean | non | oui | — |
+| `plafondCredit` | number (double) | non | oui | — |
 
 ```json
 {
@@ -673,6 +990,15 @@ Corps de la requête (obligatoire) :
   "plafondCredit": 0.0
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X PUT "http://127.0.0.1:5080/api/clients/<numero>" \
@@ -706,6 +1032,15 @@ Supprimer un client
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X DELETE "http://127.0.0.1:5080/api/clients/<numero>" \
   -H "X-Bridge-Key: <clé API>"
@@ -720,6 +1055,15 @@ Sortir le client du sommeil (CT_Sommeil)
 | Paramètre | Où | Type | Obligatoire | Description |
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/clients/<numero>/activate" \
@@ -736,6 +1080,15 @@ Contacts du client (F_CONTACTT)
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/clients/<numero>/contacts" \
   -H "X-Bridge-Key: <clé API>"
@@ -746,6 +1099,15 @@ curl -X GET "http://127.0.0.1:5080/api/clients/<numero>/contacts" \
 Créer un contact client — toujours 501
 
 *Catégorie : Écriture · Prérequis : unsupported*
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/clients/<numero>/contacts" \
@@ -761,6 +1123,15 @@ Mettre le client en sommeil (CT_Sommeil)
 | Paramètre | Où | Type | Obligatoire | Description |
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/clients/<numero>/deactivate" \
@@ -780,6 +1151,15 @@ Pièces de vente du client (F_DOCENTETE)
 | `limit` | query | integer (int32) | non | — |
 | `offset` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/clients/<numero>/documents" \
   -H "X-Bridge-Key: <clé API>"
@@ -797,6 +1177,15 @@ curl -X GET "http://127.0.0.1:5080/api/clients/<numero>/documents" \
 | `limit` | query | integer (int32) | non | — |
 | `offset` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/clients/<numero>/ecritures" \
   -H "X-Bridge-Key: <clé API>"
@@ -811,6 +1200,15 @@ Encours/limite/blocage (CT_Sv*)
 | Paramètre | Où | Type | Obligatoire | Description |
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/clients/<numero>/encours" \
@@ -831,6 +1229,15 @@ Historique consolidé (encours OM + docs/écritures SQL si dispo)
 | `dateFrom` | query | string | non | — |
 | `dateTo` | query | string | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/clients/<numero>/historique" \
   -H "X-Bridge-Key: <clé API>"
@@ -845,6 +1252,15 @@ Solde du client
 | Paramètre | Où | Type | Obligatoire | Description |
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/clients/<numero>/solde" \
@@ -867,6 +1283,15 @@ Alias budgets (année, dateFrom, dateTo, search)
 | `search` | query | string | non | — |
 | `limit` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/comptabilite/budgets" \
   -H "X-Bridge-Key: <clé API>"
@@ -887,6 +1312,15 @@ Grand livre, balance, balance âgée
 | `type` | query | string | non | — |
 | `limit` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/comptabilite/etats" \
   -H "X-Bridge-Key: <clé API>"
@@ -903,6 +1337,15 @@ Sonde analytique, immos, lots, banque
 | `kind` | query | string | non | — |
 | `limit` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/comptabilite/modules" \
   -H "X-Bridge-Key: <clé API>"
@@ -914,7 +1357,12 @@ Pointage bancaire
 
 *Catégorie : Écriture · Prérequis : sql*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `PointerRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `ecNos` | liste de integer (int32) | non | oui | — |
+| `pointe` | boolean | non | oui | — |
 
 ```json
 {
@@ -924,6 +1372,15 @@ Corps de la requête (obligatoire) :
   "pointe": false
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/comptabilite/rapprochement" \
@@ -956,6 +1413,15 @@ Liste des écritures comptables (F_ECRITUREC)
 | `limit` | query | integer (int32) | non | — |
 | `offset` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/ecritures" \
   -H "X-Bridge-Key: <clé API>"
@@ -967,7 +1433,25 @@ Créer une écriture comptable équilibrée (F_ECRITUREC)
 
 *Catégorie : Écriture · Prérequis : om*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `CreateEcritureRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `journal` | string | non | oui | — |
+| `lignes` | liste de EcritureLigne | non | oui | — |
+| `lignes[].compteGeneral` | string | non | oui | — |
+| `lignes[].sens` | string | non | oui | — |
+| `lignes[].montant` | number (double) | non | non | — |
+| `lignes[].compteTiers` | string | non | oui | — |
+| `lignes[].libelle` | string | non | oui | — |
+| `lignes[].piece` | string | non | oui | — |
+| `lignes[].devise` | string | non | oui | — |
+| `lignes[].montantDevise` | number (double) | non | oui | — |
+| `lignes[].codeTaxe` | string | non | oui | — |
+| `date` | string (date-time) | non | oui | — |
+| `piece` | string | non | oui | — |
+| `reference` | string | non | oui | — |
+| `libelle` | string | non | oui | — |
 
 ```json
 {
@@ -991,6 +1475,15 @@ Corps de la requête (obligatoire) :
   "libelle": "string"
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/ecritures" \
@@ -1028,7 +1521,15 @@ Modifier une écriture comptable (par EC_No)
 |---|---|---|---|---|
 | `ecNo` | path | integer (int32) | oui | — |
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `UpdateEcritureRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `ecNo` | integer (int32) | non | non | — |
+| `montant` | number (double) | non | oui | — |
+| `sens` | string | non | oui | — |
+| `libelle` | string | non | oui | — |
+| `date` | string (date-time) | non | oui | — |
 
 ```json
 {
@@ -1039,6 +1540,15 @@ Corps de la requête (obligatoire) :
   "date": "2026-01-31T00:00:00"
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X PUT "http://127.0.0.1:5080/api/ecritures/<ecNo>" \
@@ -1063,6 +1573,15 @@ Supprimer une écriture comptable (par EC_No)
 |---|---|---|---|---|
 | `ecNo` | path | integer (int32) | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X DELETE "http://127.0.0.1:5080/api/ecritures/<ecNo>" \
   -H "X-Bridge-Key: <clé API>"
@@ -1073,6 +1592,15 @@ curl -X DELETE "http://127.0.0.1:5080/api/ecritures/<ecNo>" \
 Liste des journaux comptables (F_JOURNAUX)
 
 *Catégorie : Lecture · Prérequis : om*
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/journaux" \
@@ -1085,7 +1613,13 @@ Créer un journal
 
 *Catégorie : Écriture · Prérequis : om*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `CreateJournalRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `numero` | string | non | oui | — |
+| `intitule` | string | non | oui | — |
+| `type` | string | non | oui | — |
 
 ```json
 {
@@ -1094,6 +1628,15 @@ Corps de la requête (obligatoire) :
   "type": "string"
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/journaux" \
@@ -1116,6 +1659,15 @@ Fiche journal par numéro
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/journaux/<numero>" \
   -H "X-Bridge-Key: <clé API>"
@@ -1131,7 +1683,13 @@ Modifier un journal
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `UpdateJournalRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `numero` | string | non | oui | — |
+| `intitule` | string | non | oui | — |
+| `type` | string | non | oui | — |
 
 ```json
 {
@@ -1140,6 +1698,15 @@ Corps de la requête (obligatoire) :
   "type": "string"
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X PUT "http://127.0.0.1:5080/api/journaux/<numero>" \
@@ -1162,6 +1729,15 @@ Supprimer un journal
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X DELETE "http://127.0.0.1:5080/api/journaux/<numero>" \
   -H "X-Bridge-Key: <clé API>"
@@ -1175,7 +1751,22 @@ Créer un devis (raccourci historique)
 
 *Catégorie : Écriture · Prérequis : om*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `CreateDevisRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `clientNumero` | string | non | oui | — |
+| `lignes` | liste de DocumentLine | non | oui | — |
+| `lignes[].referenceArticle` | string | non | oui | — |
+| `lignes[].quantite` | number (double) | non | non | — |
+| `lignes[].prixUnitaire` | number (double) | non | oui | — |
+| `lignes[].designation` | string | non | oui | — |
+| `lignes[].remise` | number (double) | non | oui | — |
+| `lignes[].codeTaxe` | string | non | oui | — |
+| `docType` | string | non | oui | — |
+| `reference` | string | non | oui | — |
+| `date` | string (date-time) | non | oui | — |
+| `statut` | integer (int32) | non | oui | — |
 
 ```json
 {
@@ -1196,6 +1787,15 @@ Corps de la requête (obligatoire) :
   "statut": 0
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/devis" \
@@ -1238,6 +1838,15 @@ Liste des pièces de vente (F_DOCENTETE)
 | `limit` | query | integer (int32) | non | — |
 | `offset` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/documents" \
   -H "X-Bridge-Key: <clé API>"
@@ -1249,7 +1858,22 @@ Créer un document de vente (devis, commande, facture…)
 
 *Catégorie : Écriture · Prérequis : om*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `CreateDevisRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `clientNumero` | string | non | oui | — |
+| `lignes` | liste de DocumentLine | non | oui | — |
+| `lignes[].referenceArticle` | string | non | oui | — |
+| `lignes[].quantite` | number (double) | non | non | — |
+| `lignes[].prixUnitaire` | number (double) | non | oui | — |
+| `lignes[].designation` | string | non | oui | — |
+| `lignes[].remise` | number (double) | non | oui | — |
+| `lignes[].codeTaxe` | string | non | oui | — |
+| `docType` | string | non | oui | — |
+| `reference` | string | non | oui | — |
+| `date` | string (date-time) | non | oui | — |
+| `statut` | integer (int32) | non | oui | — |
 
 ```json
 {
@@ -1270,6 +1894,15 @@ Corps de la requête (obligatoire) :
   "statut": 0
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/documents" \
@@ -1300,6 +1933,15 @@ Schémas d'enregistrement, tous types de document
 
 *Catégorie : Système · Prérequis : aucun prérequis*
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/documents/schema" \
   -H "X-Bridge-Key: <clé API>"
@@ -1314,6 +1956,15 @@ Schéma d'un type de document
 | Paramètre | Où | Type | Obligatoire | Description |
 |---|---|---|---|---|
 | `type` | path | string | oui | — |
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/documents/schema/<type>" \
@@ -1331,6 +1982,15 @@ Relire une pièce complète (valorisée par l'OM)
 | `type` | path | string | oui | — |
 | `piece` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/documents/<type>/<piece>" \
   -H "X-Bridge-Key: <clé API>"
@@ -1347,7 +2007,13 @@ Modifier l'en-tête d'une pièce (référence, date)
 | `type` | path | string | oui | — |
 | `piece` | path | string | oui | — |
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `UpdateDocumentRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `reference` | string | non | oui | — |
+| `date` | string (date-time) | non | oui | — |
+| `statut` | integer (int32) | non | oui | — |
 
 ```json
 {
@@ -1356,6 +2022,15 @@ Corps de la requête (obligatoire) :
   "statut": 0
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X PUT "http://127.0.0.1:5080/api/documents/<type>/<piece>" \
@@ -1379,6 +2054,15 @@ Supprimer une pièce entière
 | `type` | path | string | oui | — |
 | `piece` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X DELETE "http://127.0.0.1:5080/api/documents/<type>/<piece>" \
   -H "X-Bridge-Key: <clé API>"
@@ -1394,6 +2078,15 @@ Filiation amont/aval de la pièce (devis→…→facture)
 |---|---|---|---|---|
 | `type` | path | string | oui | — |
 | `piece` | path | string | oui | — |
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/documents/<type>/<piece>/historique" \
@@ -1411,7 +2104,19 @@ Ajouter des lignes à une pièce existante
 | `type` | path | string | oui | — |
 | `piece` | path | string | oui | — |
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `AddDocumentLinesRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `docType` | string | non | oui | — |
+| `piece` | string | non | oui | — |
+| `lignes` | liste de DocumentLine | non | oui | — |
+| `lignes[].referenceArticle` | string | non | oui | — |
+| `lignes[].quantite` | number (double) | non | non | — |
+| `lignes[].prixUnitaire` | number (double) | non | oui | — |
+| `lignes[].designation` | string | non | oui | — |
+| `lignes[].remise` | number (double) | non | oui | — |
+| `lignes[].codeTaxe` | string | non | oui | — |
 
 ```json
 {
@@ -1429,6 +2134,15 @@ Corps de la requête (obligatoire) :
   ]
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/documents/<type>/<piece>/lignes" \
@@ -1462,6 +2176,15 @@ Supprimer une ligne d'une pièce
 | `piece` | path | string | oui | — |
 | `numero` | path | integer (int32) | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X DELETE "http://127.0.0.1:5080/api/documents/<type>/<piece>/lignes/<numero>" \
   -H "X-Bridge-Key: <clé API>"
@@ -1479,6 +2202,15 @@ Télécharger la pièce de vente en PDF
 | `piece` | path | string | oui | — |
 | `envelope` | query | boolean | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/documents/<type>/<piece>/pdf" \
   -H "X-Bridge-Key: <clé API>"
@@ -1495,7 +2227,15 @@ Transformer une pièce de vente (devis→commande→BL→facture)
 | `type` | path | string | oui | — |
 | `piece` | path | string | oui | — |
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `TransformDocumentRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `targetDocType` | string | non | oui | — |
+| `mode` | string | non | oui | — |
+| `lignes` | liste de TransformLineSelection | non | oui | — |
+| `lignes[].numero` | integer (int32) | non | non | — |
+| `lignes[].quantite` | number (double) | non | oui | — |
 
 ```json
 {
@@ -1509,6 +2249,15 @@ Corps de la requête (obligatoire) :
   ]
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/documents/<type>/<piece>/transform" \
@@ -1534,6 +2283,15 @@ Liste des dépôts de stock
 
 *Catégorie : Lecture · Prérequis : om*
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/depots" \
   -H "X-Bridge-Key: <clé API>"
@@ -1545,7 +2303,12 @@ Créer un dépôt de stock
 
 *Catégorie : Écriture · Prérequis : om*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `CreateDepotRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `code` | string | non | oui | — |
+| `intitule` | string | non | oui | — |
 
 ```json
 {
@@ -1553,6 +2316,15 @@ Corps de la requête (obligatoire) :
   "intitule": "string"
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/depots" \
@@ -1576,6 +2348,15 @@ Liste des stocks (F_ARTSTOCK)
 | `limit` | query | integer (int32) | non | — |
 | `offset` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/stock" \
   -H "X-Bridge-Key: <clé API>"
@@ -1586,6 +2367,15 @@ curl -X GET "http://127.0.0.1:5080/api/stock" \
 Disponibilité pour une liste de lignes (SQL, repli OM si SQL désactivé)
 
 *Catégorie : Lecture · Prérequis : aucun prérequis*
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/stock/disponibilite" \
@@ -1602,6 +2392,15 @@ Lignes de stock pour comptage
 |---|---|---|---|---|
 | `search` | query | string | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/stock/inventaire" \
   -H "X-Bridge-Key: <clé API>"
@@ -1613,7 +2412,19 @@ Créer un mouvement de stock (entrée/sortie/virement)
 
 *Catégorie : Écriture · Prérequis : om*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `CreateMouvementStockRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `type` | string | non | oui | — |
+| `lignes` | liste de MouvementStockLigne | non | oui | — |
+| `lignes[].referenceArticle` | string | non | oui | — |
+| `lignes[].quantite` | number (double) | non | non | — |
+| `lignes[].prixUnitaire` | number (double) | non | oui | — |
+| `depot` | string | non | oui | — |
+| `depotDestination` | string | non | oui | — |
+| `date` | string (date-time) | non | oui | — |
+| `reference` | string | non | oui | — |
 
 ```json
 {
@@ -1631,6 +2442,15 @@ Corps de la requête (obligatoire) :
   "reference": "string"
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/stock/mouvements" \
@@ -1662,6 +2482,15 @@ Stock par dépôt d'un article (SQL, repli OM si SQL désactivé)
 |---|---|---|---|---|
 | `reference` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/stock/<reference>/depots" \
   -H "X-Bridge-Key: <clé API>"
@@ -1675,6 +2504,15 @@ Liste des familles d'article (F_FAMILLE)
 
 *Catégorie : Lecture · Prérequis : om*
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/familles" \
   -H "X-Bridge-Key: <clé API>"
@@ -1686,7 +2524,13 @@ Créer une famille
 
 *Catégorie : Écriture · Prérequis : om*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `CreateFamilleRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `code` | string | non | oui | — |
+| `intitule` | string | non | oui | — |
+| `type` | string | non | oui | — |
 
 ```json
 {
@@ -1695,6 +2539,15 @@ Corps de la requête (obligatoire) :
   "type": "string"
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/familles" \
@@ -1717,6 +2570,15 @@ Fiche famille par code
 |---|---|---|---|---|
 | `code` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/familles/<code>" \
   -H "X-Bridge-Key: <clé API>"
@@ -1732,7 +2594,13 @@ Modifier une famille
 |---|---|---|---|---|
 | `code` | path | string | oui | — |
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `UpdateFamilleRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `code` | string | non | oui | — |
+| `intitule` | string | non | oui | — |
+| `type` | string | non | oui | — |
 
 ```json
 {
@@ -1741,6 +2609,15 @@ Corps de la requête (obligatoire) :
   "type": "string"
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X PUT "http://127.0.0.1:5080/api/familles/<code>" \
@@ -1763,6 +2640,15 @@ Supprimer une famille
 |---|---|---|---|---|
 | `code` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X DELETE "http://127.0.0.1:5080/api/familles/<code>" \
   -H "X-Bridge-Key: <clé API>"
@@ -1784,6 +2670,15 @@ Liste fournisseurs (Objets Métiers, ou SQL si filtres fournis)
 | `limit` | query | integer (int32) | non | — |
 | `offset` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/fournisseurs" \
   -H "X-Bridge-Key: <clé API>"
@@ -1795,7 +2690,23 @@ Créer un fournisseur
 
 *Catégorie : Écriture · Prérequis : om*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `CreateFournisseurRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `intitule` | string | non | oui | — |
+| `numero` | string | non | oui | — |
+| `email` | string | non | oui | — |
+| `telephone` | string | non | oui | — |
+| `adresse` | string | non | oui | — |
+| `complement` | string | non | oui | — |
+| `codePostal` | string | non | oui | — |
+| `ville` | string | non | oui | — |
+| `pays` | string | non | oui | — |
+| `telecopie` | string | non | oui | — |
+| `commentaire` | string | non | oui | — |
+| `qualite` | string | non | oui | — |
+| `sommeil` | boolean | non | oui | — |
 
 ```json
 {
@@ -1814,6 +2725,15 @@ Corps de la requête (obligatoire) :
   "sommeil": false
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/fournisseurs" \
@@ -1846,6 +2766,15 @@ Fiche fournisseur par numéro (OM + enrichissement SQL)
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/fournisseurs/<numero>" \
   -H "X-Bridge-Key: <clé API>"
@@ -1861,7 +2790,23 @@ Modifier un fournisseur
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `UpdateFournisseurRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `numero` | string | non | oui | — |
+| `intitule` | string | non | oui | — |
+| `email` | string | non | oui | — |
+| `telephone` | string | non | oui | — |
+| `adresse` | string | non | oui | — |
+| `complement` | string | non | oui | — |
+| `codePostal` | string | non | oui | — |
+| `ville` | string | non | oui | — |
+| `pays` | string | non | oui | — |
+| `telecopie` | string | non | oui | — |
+| `commentaire` | string | non | oui | — |
+| `qualite` | string | non | oui | — |
+| `sommeil` | boolean | non | oui | — |
 
 ```json
 {
@@ -1880,6 +2825,15 @@ Corps de la requête (obligatoire) :
   "sommeil": false
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X PUT "http://127.0.0.1:5080/api/fournisseurs/<numero>" \
@@ -1912,6 +2866,15 @@ Supprimer un fournisseur
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X DELETE "http://127.0.0.1:5080/api/fournisseurs/<numero>" \
   -H "X-Bridge-Key: <clé API>"
@@ -1926,6 +2889,15 @@ Sortir le fournisseur du sommeil (CT_Sommeil)
 | Paramètre | Où | Type | Obligatoire | Description |
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/fournisseurs/<numero>/activate" \
@@ -1942,6 +2914,15 @@ Contacts du fournisseur (F_CONTACTT)
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/fournisseurs/<numero>/contacts" \
   -H "X-Bridge-Key: <clé API>"
@@ -1956,6 +2937,15 @@ Mettre le fournisseur en sommeil (CT_Sommeil)
 | Paramètre | Où | Type | Obligatoire | Description |
 |---|---|---|---|---|
 | `numero` | path | string | oui | — |
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/fournisseurs/<numero>/deactivate" \
@@ -1975,6 +2965,15 @@ Pièces d'achat du fournisseur (F_DOCENTETE)
 | `limit` | query | integer (int32) | non | — |
 | `offset` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/fournisseurs/<numero>/documents" \
   -H "X-Bridge-Key: <clé API>"
@@ -1991,6 +2990,15 @@ curl -X GET "http://127.0.0.1:5080/api/fournisseurs/<numero>/documents" \
 | `numero` | path | string | oui | — |
 | `limit` | query | integer (int32) | non | — |
 | `offset` | query | integer (int32) | non | — |
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/fournisseurs/<numero>/ecritures" \
@@ -2011,6 +3019,15 @@ Historique consolidé (docs/écritures SQL si dispo)
 | `dateFrom` | query | string | non | — |
 | `dateTo` | query | string | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/fournisseurs/<numero>/historique" \
   -H "X-Bridge-Key: <clé API>"
@@ -2028,6 +3045,15 @@ Stock pour inventaire (F_ARTSTOCK)
 |---|---|---|---|---|
 | `search` | query | string | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/inventaires" \
   -H "X-Bridge-Key: <clé API>"
@@ -2038,6 +3064,15 @@ curl -X GET "http://127.0.0.1:5080/api/inventaires" \
 Écart d'inventaire : utiliser POST /api/stock/mouvements
 
 *Catégorie : Écriture · Prérequis : unsupported*
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/inventaires" \
@@ -2056,6 +3091,15 @@ curl -X POST "http://127.0.0.1:5080/api/inventaires" \
 |---|---|---|---|---|
 | `tiers` | query | string | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/lettrages" \
   -H "X-Bridge-Key: <clé API>"
@@ -2067,7 +3111,12 @@ Lettrage transactionnel sur le serveur Sage
 
 *Catégorie : Écriture · Prérequis : sql*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `LettrageRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `tiers` | string | non | oui | — |
+| `ecNos` | liste de integer (int32) | non | oui | — |
 
 ```json
 {
@@ -2077,6 +3126,15 @@ Corps de la requête (obligatoire) :
   ]
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/lettrages" \
@@ -2096,7 +3154,12 @@ Délettrage sur le serveur Sage
 
 *Catégorie : Écriture · Prérequis : sql*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `DelettrageRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `tiers` | string | non | oui | — |
+| `code` | string | non | oui | — |
 
 ```json
 {
@@ -2104,6 +3167,15 @@ Corps de la requête (obligatoire) :
   "code": "string"
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X DELETE "http://127.0.0.1:5080/api/lettrages" \
@@ -2127,6 +3199,15 @@ curl -X DELETE "http://127.0.0.1:5080/api/lettrages" \
 |---|---|---|---|---|
 | `limit` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/rapprochements" \
   -H "X-Bridge-Key: <clé API>"
@@ -2138,7 +3219,12 @@ Pointer / dépointer EC_Point
 
 *Catégorie : Écriture · Prérequis : sql*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `PointerRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `ecNos` | liste de integer (int32) | non | oui | — |
+| `pointe` | boolean | non | oui | — |
 
 ```json
 {
@@ -2148,6 +3234,15 @@ Corps de la requête (obligatoire) :
   "pointe": false
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/rapprochements" \
@@ -2174,6 +3269,15 @@ Liste des règlements ou échéances ouvertes
 | `tiers` | query | string | non | — |
 | `limit` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/reglements" \
   -H "X-Bridge-Key: <clé API>"
@@ -2185,7 +3289,20 @@ Créer un règlement (sans imputation d'échéance)
 
 *Catégorie : Écriture · Prérequis : om*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `CreateReglementRequest` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `tiersNumero` | string | non | oui | — |
+| `tiersType` | string | non | oui | — |
+| `montant` | number (double) | non | non | — |
+| `journal` | string | non | oui | — |
+| `date` | string (date-time) | non | oui | — |
+| `mode` | string | non | oui | — |
+| `compteGeneral` | string | non | oui | — |
+| `reference` | string | non | oui | — |
+| `libelle` | string | non | oui | — |
+| `piece` | string | non | oui | — |
 
 ```json
 {
@@ -2201,6 +3318,15 @@ Corps de la requête (obligatoire) :
   "piece": "string"
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/reglements" \
@@ -2228,6 +3354,15 @@ Infos détaillées de la base SQL (optionnel, si SqlRead connecté)
 
 *Catégorie : Lecture · Prérequis : sql*
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/sql/info" \
   -H "X-Bridge-Key: <clé API>"
@@ -2238,6 +3373,15 @@ curl -X GET "http://127.0.0.1:5080/api/sql/info" \
 Liste des tables SQL
 
 *Catégorie : Lecture · Prérequis : sql*
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/sql/tables" \
@@ -2253,6 +3397,15 @@ Colonnes d'une table
 | Paramètre | Où | Type | Obligatoire | Description |
 |---|---|---|---|---|
 | `table` | path | string | oui | — |
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/sql/tables/<table>/columns" \
@@ -2271,6 +3424,15 @@ Ligne par clé (?keyColumn=&keyValue=)
 | `keyColumn` | query | string | non | — |
 | `keyValue` | query | string | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/sql/tables/<table>/entry" \
   -H "X-Bridge-Key: <clé API>"
@@ -2287,6 +3449,15 @@ Lignes paginées (?limit=&offset=)
 | `table` | path | string | oui | — |
 | `limit` | query | integer (int32) | non | — |
 | `offset` | query | integer (int32) | non | — |
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/sql/tables/<table>/rows" \
@@ -2307,6 +3478,15 @@ Articles avec tarifs par catégorie (pagination, search)
 | `limit` | query | integer (int32) | non | — |
 | `offset` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/tarifs/articles" \
   -H "X-Bridge-Key: <clé API>"
@@ -2317,6 +3497,15 @@ curl -X GET "http://127.0.0.1:5080/api/tarifs/articles" \
 Catégories tarifaires nommées (P_CATTARIF)
 
 *Catégorie : Lecture · Prérequis : sql*
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/tarifs/categories" \
@@ -2335,6 +3524,15 @@ Codes taxe (F_TAXE) lus par le pont
 |---|---|---|---|---|
 | `sens` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/taxes" \
   -H "X-Bridge-Key: <clé API>"
@@ -2348,7 +3546,21 @@ Transformation générique vente/achat (devis→commande→BL→facture)
 
 *Catégorie : Écriture · Prérequis : om*
 
-Corps de la requête (obligatoire) :
+Corps de la requête (obligatoire) — `TransformDocumentRequestWrapper` :
+
+| Champ | Type | Obligatoire | Nullable | Description |
+|---|---|---|---|---|
+| `sourceType` | string | non | oui | — |
+| `sourceId` | string | non | oui | — |
+| `targetType` | string | non | oui | — |
+| `domaine` | string | non | oui | — |
+| `mode` | string | non | oui | — |
+| `docType` | string | non | oui | — |
+| `piece` | string | non | oui | — |
+| `targetDocType` | string | non | oui | — |
+| `lignes` | liste de TransformLineSelection | non | oui | — |
+| `lignes[].numero` | integer (int32) | non | non | — |
+| `lignes[].quantite` | number (double) | non | oui | — |
 
 ```json
 {
@@ -2368,6 +3580,15 @@ Corps de la requête (obligatoire) :
   ]
 }
 ```
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/transformations" \
@@ -2399,6 +3620,10 @@ Accueil API
 
 *Catégorie : Système · Prérequis : aucun prérequis*
 
+Réponses :
+
+- **200** — OK
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/" \
   -H "X-Bridge-Key: <clé API>"
@@ -2409,6 +3634,15 @@ curl -X GET "http://127.0.0.1:5080/" \
 Capacités OM + tables SQL si SqlRead prêt
 
 *Catégorie : Système · Prérequis : aucun prérequis*
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/capabilities" \
@@ -2421,6 +3655,15 @@ Diagnostic COM (bitness, ProgID détectés/recommandés)
 
 *Catégorie : Système · Prérequis : aucun prérequis*
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/om/diagnostics" \
   -H "X-Bridge-Key: <clé API>"
@@ -2429,6 +3672,15 @@ curl -X GET "http://127.0.0.1:5080/api/om/diagnostics" \
 ### `POST /api/om/reconnect`
 
 Description non fournie par le service
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X POST "http://127.0.0.1:5080/api/om/reconnect" \
@@ -2448,6 +3700,15 @@ Journal des requêtes HTTP (corps + status)
 | `minStatus` | query | integer (int32) | non | — |
 | `maxStatus` | query | integer (int32) | non | — |
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/requests" \
   -H "X-Bridge-Key: <clé API>"
@@ -2458,6 +3719,15 @@ curl -X GET "http://127.0.0.1:5080/api/requests" \
 Vider le journal des requêtes
 
 *Catégorie : Système · Prérequis : aucun prérequis*
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X DELETE "http://127.0.0.1:5080/api/requests" \
@@ -2470,6 +3740,15 @@ Liste des routes et disponibilité
 
 *Catégorie : Système · Prérequis : aucun prérequis*
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/routes" \
   -H "X-Bridge-Key: <clé API>"
@@ -2480,6 +3759,15 @@ curl -X GET "http://127.0.0.1:5080/api/routes" \
 Catalogue des écritures OM
 
 *Catégorie : Système · Prérequis : aucun prérequis*
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/api/writes" \
@@ -2492,6 +3780,10 @@ curl -X GET "http://127.0.0.1:5080/api/writes" \
 
 *Catégorie : Système · Prérequis : aucun prérequis*
 
+Réponses :
+
+- **200** — OK
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/health" \
   -H "X-Bridge-Key: <clé API>"
@@ -2502,6 +3794,10 @@ curl -X GET "http://127.0.0.1:5080/health" \
 Ping léger
 
 *Catégorie : Système · Prérequis : aucun prérequis*
+
+Réponses :
+
+- **200** — OK
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/ping" \
@@ -2514,6 +3810,15 @@ Documentation Swagger UI (OpenAPI)
 
 *Catégorie : Système · Prérequis : aucun prérequis*
 
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
+
 ```bash
 curl -X GET "http://127.0.0.1:5080/swagger" \
   -H "X-Bridge-Key: <clé API>"
@@ -2524,6 +3829,15 @@ curl -X GET "http://127.0.0.1:5080/swagger" \
 Spécification OpenAPI JSON
 
 *Catégorie : Système · Prérequis : aucun prérequis*
+
+Réponses :
+
+- **200** — Succès (JSON)
+- **400** — Requête invalide / erreur métier Sage
+- **401** — X-Bridge-Key manquant ou invalide
+- **404** — Ressource introuvable
+- **501** — Non supporté par les Objets Métiers
+- **503** — OM ou SQL indisponible
 
 ```bash
 curl -X GET "http://127.0.0.1:5080/swagger/v1/swagger.json" \
